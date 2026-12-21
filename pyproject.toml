@@ -1,0 +1,35 @@
+[project]
+name = "radar-macro"
+version = "1.0.0"
+description = "Radar Macroeconômico Brasil e Goiás (2021–2025): inflação, juros, atividade e mercado de trabalho com dados oficiais."
+readme = "README.md"
+authors = [{ name = "Lucas Amorim" }]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.9",
+    "openpyxl>=3.1",
+    "pandas>=2.2",
+    "statsmodels>=0.14",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+# Permitir acentos e símbolos matemáticos em textos em português.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+# O texto do relatório é Markdown: quebrar as linhas dificultaria a leitura.
+"radar/analise.py" = ["E501"]
