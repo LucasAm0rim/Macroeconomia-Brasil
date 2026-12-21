@@ -6,7 +6,7 @@ Como inflação, juros, atividade e emprego evoluíram no Brasil e em Goiás ent
 
 ## Principais resultados
 
-- **A inflação média de Goiânia não difere da nacional, mas oscila mais.** Os acumulados do período são próximos (31,9% e 33,1%), e o teste com erros-padrão de Newey-West não rejeita a igualdade das médias (p-valor de 0,70). O desvio-padrão mensal, porém, é 1,5 vez maior.
+- **A inflação média de Goiânia não difere da nacional, mas oscila mais.** Os acumulados do período são próximos (31,9% e 33,1%), e o teste com erros-padrão de Newey-West não rejeita a igualdade das médias (p-valor de 0,70). O desvio-padrão mensal, porém, é 1,5 vez o do país.
 - **O juro real esperado passou de −1,8% para 10,6% ao ano.** O cálculo desconta da meta Selic a inflação esperada no boletim Focus, pela equação de Fisher.
 - **A atividade cresceu mais em Goiás.** Entre as médias de 2020 e 2025, o IBCR-GO subiu 23,0%, e o IBC-Br, 17,1%. A série goiana é bem mais instável, e 2020 é uma base deprimida.
 - **A desocupação em Goiás ficou abaixo da nacional nos 20 trimestres**, em média 1,7 p.p.
