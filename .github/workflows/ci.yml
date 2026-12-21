@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Instalar dependências
+        run: uv sync --locked
+
+      - name: Lint e formatação
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Testes
+        run: uv run pytest
+
+      - name: Bases e relatórios reproduzíveis
+        # Bases e textos versionados devem ser exatamente o que o código gera.
+        run: |
+          uv run python -m radar
+          git diff --exit-code dados/tratados relatorios

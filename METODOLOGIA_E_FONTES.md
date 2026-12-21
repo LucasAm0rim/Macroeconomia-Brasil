@@ -1,59 +1,65 @@
-# Metodologia e fontes — Radar Macroeconômico Brasil e Goiás
+# Metodologia e fontes
 
 ## 1. Escopo
 
-Período de referência: janeiro de 2021 a dezembro de 2025. O projeto é descritivo e organiza séries macroeconômicas nacionais e regionais. Não tem, nesta versão, identificação econométrica para estimar causalidade.
+O projeto cobre de janeiro de 2021 a dezembro de 2025. A coleta começa em 2020 para permitir variações sobre o ano anterior. O objetivo é descrever as séries, e não estimar efeitos causais.
 
-## 2. Indicadores e fontes
+## 2. Fontes
 
-| Indicador | Fonte | Série/tabela | Frequência pretendida | Observações |
+| Indicador | Fonte | Série ou tabela | Frequência | Observação |
 |---|---|---|---|---|
-| IPCA mensal — Brasil | IBGE, divulgado também pelo SGS/BCB | SGS 433 / SIDRA 7060 | Mensal | Conferir a série escolhida e sua unidade no arquivo de fontes. |
-| IPCA acumulado em 12 meses — Brasil | IBGE, divulgado também pelo SGS/BCB | SGS 13522 | Mensal | Validar a série diretamente; comparar com qualquer cálculo por composição. |
-| IPCA mensal — Goiânia | IBGE / SGS-BCB | SGS 13255; referência SIDRA 7060 | Mensal | A série permanece pendente na versão atual. Goiânia não é sinônimo de todo o estado. |
-| Meta Selic | Banco Central/Copom | SGS 432 | Diária | É a meta definida pelo Copom, não a taxa efetiva. |
-| IBC-Br com ajuste sazonal | Banco Central | SGS 24364 | Mensal | Indicador de atividade econômica nacional. |
-| IBC-Br sem ajuste sazonal | Banco Central | SGS 24363 | Mensal | Usar para comparações compatíveis com a série sem ajuste. |
-| IBCR-GO com ajuste sazonal | Banco Central | SGS 25384 | Mensal | Indicador regional de atividade econômica. |
-| IBCR-GO sem ajuste sazonal | Banco Central | SGS 25383 | Mensal | Série regional sem ajuste sazonal. |
-| Taxa de desocupação | IBGE/PNAD Contínua | SIDRA 6468 | Trimestral | A série histórica precisa ser reconciliada por meio de uma extração metodologicamente consistente. |
-| Meta de inflação | Conselho Monetário Nacional / BCB | Resoluções anuais | Anual | Registrar a vigência da meta aplicável a cada ano. |
-
-Links oficiais e detalhes de códigos também estão registrados na aba `05 Fontes` do Excel.
+| IPCA mensal, Brasil | IBGE, via Banco Central | SGS 433 | Mensal | Não é revisado. |
+| IPCA em 12 meses, Brasil | IBGE, via Banco Central | SGS 13522 | Mensal | Valor oficial, sem cálculo próprio. |
+| IPCA mensal e em 12 meses, Goiânia | IBGE | SIDRA 7060, município 5208707 | Mensal | A série SGS 13255 não trazia dez/2025 na data da coleta. |
+| Meta Selic | Banco Central (Copom) | SGS 432 | Diária | É a meta, não a taxa efetiva. |
+| IPCA esperado em 12 meses | Banco Central (Focus) | ExpectativasMercadoInflacao12Meses | Diária | Mediana da série suavizada. |
+| IBC-Br com e sem ajuste | Banco Central | SGS 24364 e 24363 | Mensal | Revisado a cada divulgação. |
+| IBCR-GO com e sem ajuste | Banco Central | SGS 25384 e 25383 | Mensal | Revisado a cada divulgação. |
+| Taxa de desocupação | IBGE, PNAD Contínua | SIDRA 6468, variável 4099 | Trimestral | Pessoas de 14 anos ou mais. |
+| Meta de inflação | CMN | Resoluções anuais | Anual | Tolerância de 1,5 p.p. nos cinco anos. |
 
 ## 3. Transformações
 
-- As datas mensais devem corresponder ao mês de referência do indicador.
-- A meta Selic mensal pode ser resumida pelo valor vigente no último dia do mês ou pela média diária do mês; esses critérios são diferentes e devem estar indicados pelo nome da coluna.
-- A variação mensal de um índice deve ser calculada a partir de observações comparáveis e, para séries de atividade com ajuste sazonal, deve utilizar a série dessazonalizada.
-- Para obter variações acumuladas, deve-se aplicar a composição adequada das taxas, e não simplesmente somar percentuais mensais.
-- Observações trimestrais de desemprego devem permanecer trimestrais. Não criar valores mensais interpolados.
+**Acumulação de taxas.** As taxas são compostas, nunca somadas:
 
-## 4. Limitações explícitas
+$$\pi_{acum} = \prod_{t}(1 + \pi_t) - 1$$
 
-- IPCA de Goiânia: sem série mensal completa na versão atual; não deve ser usado para afirmar que a inflação representa todo Goiás.
-- Desocupação: valores compilados na planilha precisam de conferência com uma única extração da SIDRA 6468, mantendo conceito e período homogêneos.
-- IPCA Brasil: a série existente e o acumulado de 12 meses precisam de validação integral contra as séries oficiais.
-- Meta Selic: a série diária deve ser conferida integralmente com o SGS 432.
-- Os indicadores podem apresentar associações no tempo, mas isso não comprova causalidade.
+**Juro real.** Usa a equação de Fisher. A subtração simples superestima o resultado quando a inflação é alta:
 
-## 5. Checklist antes de publicar resultados como definitivos
+$$r = \frac{1 + i}{1 + \pi} - 1$$
 
-- [ ] Conferir os 60 meses de IPCA Brasil diretamente com a fonte oficial.
-- [ ] Comparar o IPCA acumulado em 12 meses com a série oficial correspondente.
-- [ ] Extrair e validar a série de IPCA de Goiânia.
-- [ ] Reextrair a taxa de desocupação de Brasil e Goiás na mesma configuração da SIDRA 6468.
-- [ ] Confirmar a série diária de meta Selic no SGS 432.
-- [ ] Atualizar fórmulas e gráficos após as validações.
-- [ ] Registrar a data da extração de cada fonte.
-- [ ] Revisar os rótulos, unidades e notas metodológicas do dashboard.
+- *Ex-ante:* meta Selic do fim do mês, descontada da mediana do Focus para os 12 meses seguintes.
+- *Ex-post:* a mesma taxa, descontada do IPCA dos 12 meses anteriores.
 
-## 6. Referências
+**Selic mensal.** Há duas colunas: a meta vigente no último dia do mês e a média dos dias corridos.
 
-- IBGE/SIDRA, tabela 7060: https://sidra.ibge.gov.br/tabela/7060
-- IBGE/SIDRA, tabela 6468: https://sidra.ibge.gov.br/tabela/6468
-- BCB, SGS 432: https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom
-- BCB, SGS 24364: https://dadosabertos.bcb.gov.br/dataset/24364-indice-de-atividade-economica-do-banco-central-ibc-br---com-ajuste-sazonal
-- BCB, SGS 24363: https://dadosabertos.bcb.gov.br/dataset/24363-sgs
-- BCB, SGS 25384: https://dadosabertos.bcb.gov.br/dataset/25384-sgs
-- BCB, SGS 25383: https://dadosabertos.bcb.gov.br/dataset/25383-sgs
+**Atividade.** As variações mensais usam os índices com ajuste sazonal. O crescimento anual usa a média anual dos índices sem ajuste.
+
+**Desocupação.** Permanece trimestral. Nenhum valor mensal foi interpolado.
+
+## 4. Teste de diferença entre as inflações
+
+A pergunta é se a inflação mensal média de Goiânia difere da nacional. O teste estima $d_t = \alpha + \varepsilon_t$, em que $d_t$ é a diferença mensal entre Goiânia e Brasil, e verifica se $\alpha = 0$.
+
+A diferença pode ter autocorrelação, o que distorce o erro-padrão comum. Por isso são usados erros de Newey-West com seis defasagens. A conclusão é a mesma com três e com doze defasagens (p-valores de 0,74 e 0,59).
+
+Não rejeitar a igualdade não prova que as médias são iguais. Significa que os 60 meses não trazem evidência de diferença.
+
+## 5. Controle de qualidade
+
+Os testes automáticos verificam que:
+
+- há 60 meses, 20 trimestres e 1.826 dias de Selic, sem lacunas;
+- o IPCA em 12 meses publicado coincide com a composição das taxas mensais, com tolerância de 0,05 p.p.;
+- os valores da planilha final são iguais aos das bases tratadas;
+- as afirmações fixas dos textos e dos títulos dos gráficos continuam verdadeiras.
+
+A comparação com a planilha original está em [`relatorios/conferencia.md`](relatorios/conferencia.md).
+
+## 6. Limitações
+
+- O IPCA de Goiânia cobre a área de coleta do município. Não mede a inflação do estado.
+- IBC-Br e IBCR-GO são indicadores de atividade e não substituem o PIB.
+- O IBCR-GO oscila muito mesmo com ajuste sazonal. Variações de um único mês dizem pouco.
+- A desocupação vem de uma amostra, com margem de erro maior nos estados que no país. O projeto não calcula essa margem.
+- O juro real esperado usa projeções de analistas de mercado, que podem diferir das expectativas de famílias e empresas.

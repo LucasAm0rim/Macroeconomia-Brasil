@@ -1,0 +1,15 @@
+{
+  "coletado_em": "2026-12-21T21:45:48+00:00",
+  "urls": {
+    "sgs_433.csv": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01%2F01%2F2020&dataFinal=31%2F12%2F2025",
+    "sgs_13522.csv": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?formato=json&dataInicial=01%2F01%2F2020&dataFinal=31%2F12%2F2025",
+    "sgs_432.csv": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=01%2F01%2F2021&dataFinal=31%2F12%2F2025",
+    "sgs_24364.csv": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.24364/dados?formato=json&dataInicial=01%2F01%2F2020&dataFinal=31%2F12%2F2025",
+    "sgs_24363.csv": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.24363/dados?formato=json&dataInicial=01%2F01%2F2020&dataFinal=31%2F12%2F2025",
+    "sgs_25384.csv": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25384/dados?formato=json&dataInicial=01%2F01%2F2020&dataFinal=31%2F12%2F2025",
+    "sgs_25383.csv": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.25383/dados?formato=json&dataInicial=01%2F01%2F2020&dataFinal=31%2F12%2F2025",
+    "sidra_7060_goiania.csv": "https://apisidra.ibge.gov.br/values/t/7060/n6/5208707/v/63,2265/p/202001-202512/c315/7169?formato=json",
+    "sidra_6468_desocupacao.csv": "https://apisidra.ibge.gov.br/values/t/6468/n1/all/n3/52/v/4099/p/202001-202504?formato=json",
+    "focus_ipca_12m.csv": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoInflacao12Meses?$filter=Indicador%20eq%20'IPCA'%20and%20Suavizada%20eq%20'S'%20and%20baseCalculo%20eq%200%20and%20Data%20ge%20'2021-01-01'%20and%20Data%20le%20'2025-12-31'&$select=Data,Mediana&$orderby=Data&$format=json"
+  }
+}

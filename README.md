@@ -1,83 +1,86 @@
-# Macroeconomia— Brasil e Goiás (2021–2025)
+# Macroeconomia: Brasil e Goiás (2021–2025)
 
-Projeto de análise econômica aplicada que organiza indicadores de inflação, política monetária, atividade econômica e mercado de trabalho para o Brasil e Goiás, com dados de janeiro de 2021 a dezembro de 2025.
+Como inflação, juros, atividade e emprego evoluíram no Brasil e em Goiás entre 2021 e 2025. O projeto baixa as séries oficiais do IBGE e do Banco Central, confere os dados e gera a planilha, os gráficos e a análise.
 
-> **Status da versão:** dashboard e estrutura de dados organizados; algumas séries ainda estão explicitamente sinalizadas para validação final. Consulte a aba `06 Controle de Qualidade` antes de reutilizar ou divulgar os resultados como definitivos.
+**[Ler a análise](relatorios/analise.md)** · **[Baixar a planilha](Radar_Macroeconomico_Brasil_Goias_2021_2025.xlsx)** · **[Metodologia e fontes](METODOLOGIA_E_FONTES.md)**
 
-## Objetivo
+## Principais resultados
 
-Construir uma base rastreável e uma visão executiva para observar a evolução recente de indicadores macroeconômicos, destacando diferenças entre séries nacionais e regionais, periodicidades e limites de interpretação.
+- **A inflação média de Goiânia não difere da nacional, mas oscila mais.** Os acumulados do período são próximos (31,9% e 33,1%), e o teste com erros-padrão de Newey-West não rejeita a igualdade das médias (p-valor de 0,70). O desvio-padrão mensal, porém, é 1,5 vez maior.
+- **O juro real esperado passou de −1,8% para 10,6% ao ano.** O cálculo desconta da meta Selic a inflação esperada no boletim Focus, pela equação de Fisher.
+- **A atividade cresceu mais em Goiás.** Entre as médias de 2020 e 2025, o IBCR-GO subiu 23,0%, e o IBC-Br, 17,1%. A série goiana é bem mais instável, e 2020 é uma base deprimida.
+- **A desocupação em Goiás ficou abaixo da nacional nos 20 trimestres**, em média 1,7 p.p.
 
-## Indicadores contemplados
-
-- **Inflação:** IPCA mensal e acumulado em 12 meses para o Brasil; série mensal de Goiânia prevista para comparação regional.
-- **Política monetária:** meta Selic definida pelo Copom, em frequência diária e agregações mensais/trimestrais documentadas.
-- **Atividade econômica:** IBC-Br nacional, com e sem ajuste sazonal, e IBCR-GO, com e sem ajuste sazonal.
-- **Mercado de trabalho:** taxa de desocupação da PNAD Contínua para Brasil e Goiás, em frequência trimestral.
-
-## Arquivo principal
-
-📥 [BAIXAR PLANILHA EXCEL](https://github.com/LucasAm0rim/Macroeconomia-Brasil/raw/refs/heads/main/Macroeconomia%20Brasil%20e%20Goias%2020212025.xlsx?download=1)
-O arquivo contém as seguintes abas:
-
-| Aba | Conteúdo |
+| | |
 |---|---|
-| `00 Leia-me` | Objetivo, instruções e limitações gerais |
-| `01 Dashboard` | Indicadores de destaque, gráficos e leitura executiva |
-| `02 Mensal` | Base mensal tratada |
-| `03 Trimestral` | Base trimestral e comparações de mercado de trabalho |
-| `04 Selic Diária` | Série diária da meta Selic |
-| `05 Fontes` | Instituições, códigos, unidades, frequências e links |
-| `06 Controle de Qualidade` | Situação das séries, validações e pendências |
+| ![IPCA em 12 meses, Brasil e Goiânia](figuras/inflacao.png) | ![Meta Selic e juro real esperado](figuras/juros.png) |
+| ![IBC-Br e IBCR-GO](figuras/atividade.png) | ![Taxa de desocupação](figuras/desocupacao.png) |
 
-## Fontes oficiais
+A análise é descritiva: séries que se movem juntas não provam relação de causa e efeito.
 
-- **IBGE/SIDRA — IPCA, tabela 7060:** https://sidra.ibge.gov.br/tabela/7060
-- **Banco Central — meta Selic, SGS 432:** https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom
-- **Banco Central — IBC-Br com ajuste sazonal, SGS 24364:** https://dadosabertos.bcb.gov.br/dataset/24364-indice-de-atividade-economica-do-banco-central-ibc-br---com-ajuste-sazonal
-- **Banco Central — IBC-Br sem ajuste sazonal, SGS 24363:** https://dadosabertos.bcb.gov.br/dataset/24363-sgs
-- **Banco Central — IBCR-GO com ajuste sazonal, SGS 25384:** https://dadosabertos.bcb.gov.br/dataset/25384-sgs
-- **Banco Central — IBCR-GO sem ajuste sazonal, SGS 25383:** https://dadosabertos.bcb.gov.br/dataset/25383-sgs
-- **IBGE/SIDRA — taxa de desocupação, tabela 6468:** https://sidra.ibge.gov.br/tabela/6468
+## Dados
 
-A planilha também registra códigos e links específicos para cada série na aba `05 Fontes`.
+| Indicador | Fonte | Frequência |
+|---|---|---|
+| IPCA Brasil, mensal e em 12 meses | Banco Central, SGS [433](https://dadosabertos.bcb.gov.br/dataset/433-indice-nacional-de-precos-ao-consumidor-amplo-ipca) e 13522 | Mensal |
+| IPCA Goiânia, mensal e em 12 meses | IBGE, SIDRA [7060](https://sidra.ibge.gov.br/tabela/7060) | Mensal |
+| Meta Selic | Banco Central, SGS [432](https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom) | Diária |
+| IPCA esperado em 12 meses | Banco Central, [Expectativas de Mercado](https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado) | Diária |
+| IBC-Br, com e sem ajuste sazonal | Banco Central, SGS 24364 e 24363 | Mensal |
+| IBCR-GO, com e sem ajuste sazonal | Banco Central, SGS 25384 e 25383 | Mensal |
+| Taxa de desocupação, Brasil e Goiás | IBGE, SIDRA [6468](https://sidra.ibge.gov.br/tabela/6468) | Trimestral |
 
-## Metodologia e cuidados de interpretação
+A data e o endereço de cada consulta ficam em [`dados/brutos/coleta.json`](dados/brutos/coleta.json).
 
-1. As séries mantêm sua periodicidade de origem: os dados de desocupação são trimestrais e não devem ser interpolados para criar observações mensais.
-2. O IPCA de Goiânia representa a área geográfica coberta pelo índice para Goiânia; não deve ser descrito como medida de inflação de todo o estado de Goiás.
-3. O IBC-Br é nacional. Para atividade econômica regional, o arquivo inclui o IBCR-GO, uma série distinta.
-4. A meta Selic definida pelo Copom não é sinônimo da taxa Selic efetiva.
-5. Variações de índices e comparações temporais devem respeitar ajuste sazonal, unidade e período de referência.
-6. Coincidência temporal ou correlação entre inflação, juros, atividade e desemprego não demonstra, isoladamente, causalidade.
-7. Dados ausentes ou ainda não reconciliados devem permanecer identificados como pendências, em vez de serem preenchidos por estimativas não documentadas.
+## Conferência da primeira versão
 
-Para detalhes adicionais, consulte [`docs/METODOLOGIA_E_FONTES.md`](./METODOLOGIA_E_FONTES.md) e a aba `06 Controle de Qualidade` da planilha.
+A primeira planilha, de outubro de 2026, listava séries sem validação. Todas foram comparadas com a fonte oficial:
 
-## Pendências registradas nesta versão
+- **IPCA e Selic:** todos os valores conferem.
+- **Desocupação:** oito valores foram corrigidos. O maior desvio era de 0,5 p.p., em Goiás no 3º trimestre de 2022.
+- **IBC-Br e IBCR-GO:** as diferenças vêm das revisões do Banco Central, e a nova versão usa os dados mais recentes.
+- **IPCA de Goiânia:** estava vazio e agora tem os 60 meses.
 
-- A série mensal de IPCA de Goiânia ainda precisa ser extraída e validada integralmente.
-- A série histórica de desocupação para Brasil e Goiás precisa ser reconciliada com uma extração consistente da tabela SIDRA 6468.
-- As séries de IPCA Brasil e meta Selic precisam de conferência integral contra as respectivas séries oficiais antes de serem consideradas auditadas.
+O resultado completo está em [`relatorios/conferencia.md`](relatorios/conferencia.md). A [planilha original](<Macroeconomia Brasil e Goias 20212025.xlsx>) foi mantida sem alterações.
 
-Essas limitações são mantidas de forma explícita para preservar a transparência e a reprodutibilidade do projeto.
+## Como executar
 
-## Competências demonstradas
+Requer [uv](https://docs.astral.sh/uv/).
 
-- Organização e documentação de dados econômicos;
-- tratamento de séries temporais com periodicidades distintas;
-- leitura de indicadores macroeconômicos;
-- visualização executiva e construção de dashboard em Excel;
-- documentação de fontes, critérios e limitações metodológicas;
-- controle de qualidade de dados.
+```bash
+uv sync
+uv run python -m radar             # refaz tudo com os dados já baixados
+uv run python -m radar --coletar   # baixa de novo as séries oficiais antes
+uv run pytest                      # testes
+```
 
-## Próximas melhorias
+A coleta pode mudar os números da atividade econômica, porque o Banco Central revisa essas séries. Depois dela, revise os resultados citados neste README.
 
-- concluir a extração e a validação das séries pendentes;
-- automatizar a coleta de dados oficiais;
-- criar um dashboard interativo no Power BI;
-- acrescentar uma análise escrita dos principais movimentos observados, evitando inferências causais não sustentadas.
+As fórmulas da planilha são calculadas quando ela é aberta no Excel ou no LibreOffice.
+
+## Organização
+
+```
+radar/
+├── series.py        códigos, fontes e período
+├── coleta.py        APIs do Banco Central e do IBGE → dados/brutos
+├── tratamento.py    bases mensal e trimestral, juro real, variações
+├── conferencia.py   planilha original × séries oficiais
+├── analise.py       estatísticas, teste de médias e texto da análise
+├── graficos.py      figuras
+└── planilha.py      planilha final, com fórmulas
+dados/brutos/        respostas das APIs em CSV, sem alteração
+dados/tratados/      bases prontas para uso (Excel, Power BI, Python ou R)
+relatorios/          análise e conferência, gerados pelo código
+tests/               cálculos, integridade dos dados e planilha
+```
+
+## Próximos passos
+
+- Publicar um dashboard em Power BI a partir de `dados/tratados/`.
+- Comparar Goiás com os outros estados do Centro-Oeste.
+- Incluir o crédito e o emprego formal (Novo Caged).
 
 ---
 
-**Autor:** Lucas Souza · Estudante de Ciências Econômicas — Universidade Federal de Goiás (UFG)
+**Autor:** Lucas Souza Amorim · Estudante de Ciências Econômicas, Universidade Federal de Goiás (UFG)

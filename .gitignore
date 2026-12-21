@@ -5,3 +5,7 @@
 Thumbs.db
 *.tmp
 *.bak
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
