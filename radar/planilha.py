@@ -13,6 +13,7 @@ import pandas as pd
 from openpyxl.chart import LineChart, Reference
 from openpyxl.worksheet.worksheet import Worksheet
 
+from radar.explicacoes import VOLATEIS, Estados, Inflacao
 from radar.graficos import BRASIL, GOIAS
 from radar.series import PLANILHA_FINAL, PLANILHA_ORIGINAL
 from radar.tratamento import recorte
@@ -150,6 +151,9 @@ def _atualizar_dashboard(livro, coletado_em: str) -> None:
         "Nota: IBC-Br é nacional e IBCR-GO é estadual. A desocupação é trimestral e não foi "
         "interpolada. Movimentos simultâneos entre as séries não provam causalidade."
     )
+    for celula in (c for linha in aba.iter_rows() for c in linha):
+        if str(celula.value).startswith("NAVEGAÇÃO"):
+            celula.value += "  •  07 Itens do IPCA  •  08 Goiás e Brasil"
     for i in range(1, 61):
         aba[f"P{i}"] = f"{MESES[(i - 1) % 12]}/{21 + (i - 1) // 12}"
 
@@ -289,11 +293,112 @@ def _atualizar_documentacao(livro, coletado_em: str) -> None:
             qualidade.cell(i, coluna).value = valor
 
 
-def gerar_planilha(mensal: pd.DataFrame, trimestral: pd.DataFrame, coletado_em: str) -> None:
+def _nova_aba(livro, nome: str, modelo: Worksheet, titulos: list[str], larguras: list[int]):
+    aba = livro.create_sheet(nome)
+    aba.sheet_view.showGridLines = False
+    for coluna, (titulo, largura) in enumerate(zip(titulos, larguras, strict=True), start=1):
+        celula = aba.cell(1, coluna, titulo)
+        _copiar_estilo(modelo["B1"], celula)
+        aba.column_dimensions[celula.column_letter].width = largura
+    aba.row_dimensions[1].height = modelo.row_dimensions[1].height or 45
+    aba.freeze_panes = "B2"
+    return aba
+
+
+def _aba_itens(livro, inflacao: Inflacao) -> None:
+    """Contribuições mensais e a decomposição da variância, em fórmulas."""
+    modelo = livro["02 Mensal"]
+    itens = ["Índice geral", *VOLATEIS]
+    titulos = ["Mês"]
+    for praca in ("Brasil", "Goiânia"):
+        titulos += [f"{item}, {praca} (p.p.)" for item in itens]
+    titulos += [f"Diferença: {item} (p.p.)" for item in itens]
+    aba = _nova_aba(livro, "07 Itens do IPCA", modelo, titulos, [12] + [15] * 12)
+    ultima = len(inflacao.contribuicao_br) + 1
+    for i, data in enumerate(inflacao.contribuicao_br.index, start=2):
+        aba[f"A{i}"] = data.to_pydatetime()
+        aba[f"A{i}"].number_format = "mm/yyyy"
+        for j, item in enumerate(itens):
+            br, gyn = aba.cell(i, 2 + j), aba.cell(i, 6 + j)
+            br.value = round(float(inflacao.contribuicao_br.loc[data, item]), 4)
+            gyn.value = round(float(inflacao.contribuicao_gyn.loc[data, item]), 4)
+            aba.cell(i, 10 + j).value = f"={gyn.coordinate}-{br.coordinate}"
+        for celula in aba[i][1:]:
+            celula.number_format = "0.00"
+    linha = ultima + 2
+    aba[f"A{linha}"] = "Parcela da variância"
+    for letra in "KLM":
+        aba[f"{letra}{linha}"] = (
+            f"=SUMPRODUCT({letra}2:{letra}{ultima}-AVERAGE({letra}2:{letra}{ultima}),"
+            f"J2:J{ultima}-AVERAGE(J2:J{ultima}))/DEVSQ(J2:J{ultima})"
+        )
+        aba[f"{letra}{linha}"].number_format = "0%"
+    aba[f"J{linha}"] = f"=SUM(K{linha}:M{linha})"
+    aba[f"J{linha}"].number_format = "0%"
+    aba[f"A{linha + 1}"] = (
+        "Quanto cada item explica da diferença mensal entre as duas inflações. A coluna J traz a "
+        "soma dos três. Contribuição = variação × peso (SIDRA 7060)."
+    )
+
+
+def _aba_estados(livro, estados: Estados) -> None:
+    """Goiás contra o Brasil, com a margem de erro da pesquisa."""
+    titulos = [
+        "Trimestre", "Desocupação Goiás (%)", "Erro-padrão Goiás (p.p.)", "Desocupação Brasil (%)",
+        "Erro-padrão Brasil (p.p.)", "Diferença (p.p.)", "Estatística z", "Menor com 95% de confiança?",
+        "Posição entre as 27 UFs", "Renda real Goiás (R$)", "Renda real Brasil (R$)", "Goiás / Brasil",
+    ]  # fmt: skip
+    aba = _nova_aba(livro, "08 Goiás e Brasil", livro["03 Trimestral"], titulos, [12] + [16] * 11)
+    for i, trimestre in enumerate(estados.desocupacao.index, start=2):
+        valores = [
+            f"{trimestre.quarter}T{trimestre.year % 100}",
+            float(estados.desocupacao.loc[trimestre, "Goiás"]),
+            round(float(estados.erro.loc[trimestre, "Goiás"]), 3),
+            float(estados.desocupacao.loc[trimestre, "Brasil"]),
+            round(float(estados.erro.loc[trimestre, "Brasil"]), 3),
+            f"=B{i}-D{i}",
+            f"=F{i}/SQRT(C{i}^2+E{i}^2)",
+            f'=IF(G{i}<-1.96,"sim","não")',
+            int(estados.posicao[trimestre]),
+            float(estados.renda.loc[trimestre, "Goiás"]),
+            float(estados.renda.loc[trimestre, "Brasil"]),
+            f"=J{i}/K{i}",
+        ]
+        formatos = [
+            "@",
+            "0.0",
+            "0.00",
+            "0.0",
+            "0.00",
+            "0.0",
+            "0.0",
+            "@",
+            "0",
+            "#,##0",
+            "#,##0",
+            "0%",
+        ]
+        for coluna, (valor, formato) in enumerate(zip(valores, formatos, strict=True), start=1):
+            aba.cell(i, coluna, valor).number_format = formato
+    aba["A23"] = (
+        "Fontes: PNAD Contínua, SIDRA 6468 e 6472. Erro-padrão = taxa × coeficiente de variação "
+        "publicado pelo IBGE. A renda está a preços da última divulgação."
+    )
+
+
+def gerar_planilha(
+    mensal: pd.DataFrame,
+    trimestral: pd.DataFrame,
+    inflacao: Inflacao,
+    estados: Estados,
+    coletado_em: str,
+) -> None:
     livro = openpyxl.load_workbook(PLANILHA_ORIGINAL)
     _preencher_mensal(livro["02 Mensal"], recorte(mensal))
     _preencher_trimestral(livro["03 Trimestral"], recorte(trimestral))
     _atualizar_dashboard(livro, coletado_em)
     _atualizar_documentacao(livro, coletado_em)
+    _aba_itens(livro, inflacao)
+    _aba_estados(livro, estados)
     livro.active = 0
     livro.save(PLANILHA_FINAL)

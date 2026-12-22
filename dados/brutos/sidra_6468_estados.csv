@@ -1,0 +1,1121 @@
+local,variavel,periodo,valor
+Brasil,4099,202101,14.9
+Brasil,4099,202102,14.2
+Brasil,4099,202103,12.7
+Brasil,4099,202104,11.1
+Brasil,4099,202201,11.1
+Brasil,4099,202202,9.3
+Brasil,4099,202203,8.7
+Brasil,4099,202204,7.9
+Brasil,4099,202301,8.8
+Brasil,4099,202302,8.0
+Brasil,4099,202303,7.7
+Brasil,4099,202304,7.4
+Brasil,4099,202401,7.9
+Brasil,4099,202402,6.9
+Brasil,4099,202403,6.4
+Brasil,4099,202404,6.2
+Brasil,4099,202501,7.0
+Brasil,4099,202502,5.8
+Brasil,4099,202503,5.6
+Brasil,4099,202504,5.1
+Brasil,4103,202101,1.2
+Brasil,4103,202102,1.2
+Brasil,4103,202103,1.1
+Brasil,4103,202104,1.0
+Brasil,4103,202201,1.0
+Brasil,4103,202202,1.1
+Brasil,4103,202203,1.1
+Brasil,4103,202204,1.2
+Brasil,4103,202301,1.2
+Brasil,4103,202302,1.2
+Brasil,4103,202303,1.2
+Brasil,4103,202304,1.1
+Brasil,4103,202401,1.1
+Brasil,4103,202402,1.2
+Brasil,4103,202403,1.4
+Brasil,4103,202404,1.4
+Brasil,4103,202501,1.3
+Brasil,4103,202502,1.5
+Brasil,4103,202503,1.5
+Brasil,4103,202504,1.5
+Rondônia,4099,202101,11.3
+Rondônia,4099,202102,9.8
+Rondônia,4099,202103,7.7
+Rondônia,4099,202104,6.8
+Rondônia,4099,202201,6.8
+Rondônia,4099,202202,5.7
+Rondônia,4099,202203,3.9
+Rondônia,4099,202204,3.1
+Rondônia,4099,202301,3.1
+Rondônia,4099,202302,2.3
+Rondônia,4099,202303,2.3
+Rondônia,4099,202304,3.7
+Rondônia,4099,202401,3.7
+Rondônia,4099,202402,3.2
+Rondônia,4099,202403,2.1
+Rondônia,4099,202404,2.8
+Rondônia,4099,202501,3.1
+Rondônia,4099,202502,2.3
+Rondônia,4099,202503,2.6
+Rondônia,4099,202504,2.6
+Rondônia,4103,202101,12.5
+Rondônia,4103,202102,9.4
+Rondônia,4103,202103,9.0
+Rondônia,4103,202104,9.9
+Rondônia,4103,202201,9.8
+Rondônia,4103,202202,11.5
+Rondônia,4103,202203,11.8
+Rondônia,4103,202204,12.9
+Rondônia,4103,202301,15.6
+Rondônia,4103,202302,13.2
+Rondônia,4103,202303,14.8
+Rondônia,4103,202304,12.1
+Rondônia,4103,202401,12.5
+Rondônia,4103,202402,11.4
+Rondônia,4103,202403,15.0
+Rondônia,4103,202404,13.1
+Rondônia,4103,202501,12.1
+Rondônia,4103,202502,16.4
+Rondônia,4103,202503,15.5
+Rondônia,4103,202504,13.2
+Acre,4099,202101,17.9
+Acre,4099,202102,16.3
+Acre,4099,202103,13.8
+Acre,4099,202104,13.2
+Acre,4099,202201,14.7
+Acre,4099,202202,11.8
+Acre,4099,202203,10.0
+Acre,4099,202204,9.8
+Acre,4099,202301,9.7
+Acre,4099,202302,9.2
+Acre,4099,202303,6.2
+Acre,4099,202304,6.7
+Acre,4099,202401,8.9
+Acre,4099,202402,7.2
+Acre,4099,202403,7.4
+Acre,4099,202404,7.3
+Acre,4099,202501,8.2
+Acre,4099,202502,7.3
+Acre,4099,202503,7.4
+Acre,4099,202504,6.4
+Acre,4103,202101,10.8
+Acre,4103,202102,7.8
+Acre,4103,202103,5.7
+Acre,4103,202104,6.0
+Acre,4103,202201,5.6
+Acre,4103,202202,6.6
+Acre,4103,202203,7.4
+Acre,4103,202204,8.0
+Acre,4103,202301,7.0
+Acre,4103,202302,7.0
+Acre,4103,202303,8.5
+Acre,4103,202304,9.3
+Acre,4103,202401,8.0
+Acre,4103,202402,8.7
+Acre,4103,202403,9.3
+Acre,4103,202404,8.3
+Acre,4103,202501,8.1
+Acre,4103,202502,7.8
+Acre,4103,202503,8.6
+Acre,4103,202504,7.4
+Amazonas,4099,202101,17.7
+Amazonas,4099,202102,15.8
+Amazonas,4099,202103,13.5
+Amazonas,4099,202104,13.1
+Amazonas,4099,202201,13.1
+Amazonas,4099,202202,10.5
+Amazonas,4099,202203,9.4
+Amazonas,4099,202204,10.1
+Amazonas,4099,202301,10.5
+Amazonas,4099,202302,9.7
+Amazonas,4099,202303,9.6
+Amazonas,4099,202304,8.8
+Amazonas,4099,202401,9.8
+Amazonas,4099,202402,8.0
+Amazonas,4099,202403,8.2
+Amazonas,4099,202404,8.3
+Amazonas,4099,202501,10.0
+Amazonas,4099,202502,7.7
+Amazonas,4099,202503,7.6
+Amazonas,4099,202504,7.3
+Amazonas,4103,202101,4.1
+Amazonas,4103,202102,4.6
+Amazonas,4103,202103,4.8
+Amazonas,4103,202104,5.4
+Amazonas,4103,202201,5.7
+Amazonas,4103,202202,6.5
+Amazonas,4103,202203,6.2
+Amazonas,4103,202204,5.6
+Amazonas,4103,202301,5.9
+Amazonas,4103,202302,5.9
+Amazonas,4103,202303,6.5
+Amazonas,4103,202304,6.8
+Amazonas,4103,202401,6.3
+Amazonas,4103,202402,6.7
+Amazonas,4103,202403,7.0
+Amazonas,4103,202404,7.3
+Amazonas,4103,202501,6.4
+Amazonas,4103,202502,5.8
+Amazonas,4103,202503,6.4
+Amazonas,4103,202504,6.7
+Roraima,4099,202101,14.4
+Roraima,4099,202102,14.1
+Roraima,4099,202103,10.6
+Roraima,4099,202104,9.2
+Roraima,4099,202201,8.8
+Roraima,4099,202202,6.2
+Roraima,4099,202203,4.9
+Roraima,4099,202204,4.6
+Roraima,4099,202301,6.7
+Roraima,4099,202302,5.1
+Roraima,4099,202303,7.7
+Roraima,4099,202304,7.1
+Roraima,4099,202401,7.7
+Roraima,4099,202402,7.1
+Roraima,4099,202403,6.2
+Roraima,4099,202404,6.6
+Roraima,4099,202501,7.5
+Roraima,4099,202502,5.9
+Roraima,4099,202503,4.7
+Roraima,4099,202504,4.7
+Roraima,4103,202101,8.2
+Roraima,4103,202102,9.8
+Roraima,4103,202103,7.2
+Roraima,4103,202104,8.5
+Roraima,4103,202201,9.9
+Roraima,4103,202202,11.3
+Roraima,4103,202203,10.4
+Roraima,4103,202204,12.0
+Roraima,4103,202301,11.5
+Roraima,4103,202302,10.9
+Roraima,4103,202303,10.3
+Roraima,4103,202304,12.3
+Roraima,4103,202401,12.5
+Roraima,4103,202402,11.9
+Roraima,4103,202403,9.7
+Roraima,4103,202404,10.9
+Roraima,4103,202501,9.8
+Roraima,4103,202502,9.9
+Roraima,4103,202503,11.2
+Roraima,4103,202504,11.8
+Pará,4099,202101,13.8
+Pará,4099,202102,13.5
+Pará,4099,202103,11.8
+Pará,4099,202104,10.9
+Pará,4099,202201,12.1
+Pará,4099,202202,9.1
+Pará,4099,202203,8.8
+Pará,4099,202204,8.2
+Pará,4099,202301,9.8
+Pará,4099,202302,8.5
+Pará,4099,202303,8.0
+Pará,4099,202304,7.8
+Pará,4099,202401,8.5
+Pará,4099,202402,7.4
+Pará,4099,202403,6.9
+Pará,4099,202404,7.2
+Pará,4099,202501,8.7
+Pará,4099,202502,6.9
+Pará,4099,202503,6.5
+Pará,4099,202504,5.8
+Pará,4103,202101,5.0
+Pará,4103,202102,4.9
+Pará,4103,202103,4.6
+Pará,4103,202104,4.8
+Pará,4103,202201,4.8
+Pará,4103,202202,4.2
+Pará,4103,202203,4.0
+Pará,4103,202204,5.0
+Pará,4103,202301,4.9
+Pará,4103,202302,4.6
+Pará,4103,202303,5.1
+Pará,4103,202304,5.3
+Pará,4103,202401,5.5
+Pará,4103,202402,5.2
+Pará,4103,202403,5.1
+Pará,4103,202404,4.6
+Pará,4103,202501,4.4
+Pará,4103,202502,5.5
+Pará,4103,202503,6.4
+Pará,4103,202504,5.9
+Amapá,4099,202101,15.3
+Amapá,4099,202102,16.1
+Amapá,4099,202103,17.4
+Amapá,4099,202104,17.4
+Amapá,4099,202201,14.3
+Amapá,4099,202202,11.4
+Amapá,4099,202203,10.8
+Amapá,4099,202204,13.4
+Amapá,4099,202301,12.2
+Amapá,4099,202302,12.3
+Amapá,4099,202303,12.4
+Amapá,4099,202304,14.1
+Amapá,4099,202401,10.9
+Amapá,4099,202402,8.9
+Amapá,4099,202403,8.3
+Amapá,4099,202404,8.7
+Amapá,4099,202501,8.6
+Amapá,4099,202502,6.9
+Amapá,4099,202503,8.7
+Amapá,4099,202504,8.4
+Amapá,4103,202101,10.9
+Amapá,4103,202102,9.3
+Amapá,4103,202103,7.2
+Amapá,4103,202104,7.1
+Amapá,4103,202201,8.5
+Amapá,4103,202202,10.7
+Amapá,4103,202203,8.4
+Amapá,4103,202204,8.2
+Amapá,4103,202301,9.1
+Amapá,4103,202302,11.2
+Amapá,4103,202303,10.2
+Amapá,4103,202304,9.8
+Amapá,4103,202401,13.9
+Amapá,4103,202402,11.7
+Amapá,4103,202403,12.4
+Amapá,4103,202404,13.0
+Amapá,4103,202501,11.9
+Amapá,4103,202502,12.6
+Amapá,4103,202503,11.8
+Amapá,4103,202504,12.3
+Tocantins,4099,202101,17.1
+Tocantins,4099,202102,15.9
+Tocantins,4099,202103,10.8
+Tocantins,4099,202104,9.6
+Tocantins,4099,202201,9.3
+Tocantins,4099,202202,5.5
+Tocantins,4099,202203,5.6
+Tocantins,4099,202204,5.2
+Tocantins,4099,202301,6.9
+Tocantins,4099,202302,6.5
+Tocantins,4099,202303,5.3
+Tocantins,4099,202304,5.8
+Tocantins,4099,202401,6.1
+Tocantins,4099,202402,4.3
+Tocantins,4099,202403,5.1
+Tocantins,4099,202404,5.1
+Tocantins,4099,202501,6.4
+Tocantins,4099,202502,5.3
+Tocantins,4099,202503,3.8
+Tocantins,4099,202504,4.0
+Tocantins,4103,202101,12.4
+Tocantins,4103,202102,11.3
+Tocantins,4103,202103,8.0
+Tocantins,4103,202104,9.6
+Tocantins,4103,202201,7.8
+Tocantins,4103,202202,8.9
+Tocantins,4103,202203,8.8
+Tocantins,4103,202204,10.7
+Tocantins,4103,202301,9.2
+Tocantins,4103,202302,9.4
+Tocantins,4103,202303,10.0
+Tocantins,4103,202304,10.1
+Tocantins,4103,202401,9.0
+Tocantins,4103,202402,11.3
+Tocantins,4103,202403,8.8
+Tocantins,4103,202404,9.8
+Tocantins,4103,202501,11.4
+Tocantins,4103,202502,9.4
+Tocantins,4103,202503,9.1
+Tocantins,4103,202504,12.2
+Maranhão,4099,202101,17.6
+Maranhão,4099,202102,17.8
+Maranhão,4099,202103,15.3
+Maranhão,4099,202104,13.6
+Maranhão,4099,202201,13.2
+Maranhão,4099,202202,10.8
+Maranhão,4099,202203,9.6
+Maranhão,4099,202204,8.4
+Maranhão,4099,202301,10.0
+Maranhão,4099,202302,8.9
+Maranhão,4099,202303,6.8
+Maranhão,4099,202304,7.2
+Maranhão,4099,202401,8.5
+Maranhão,4099,202402,7.3
+Maranhão,4099,202403,7.6
+Maranhão,4099,202404,6.9
+Maranhão,4099,202501,8.1
+Maranhão,4099,202502,6.6
+Maranhão,4099,202503,6.1
+Maranhão,4099,202504,5.6
+Maranhão,4103,202101,4.5
+Maranhão,4103,202102,4.1
+Maranhão,4103,202103,3.7
+Maranhão,4103,202104,4.3
+Maranhão,4103,202201,4.2
+Maranhão,4103,202202,4.2
+Maranhão,4103,202203,4.7
+Maranhão,4103,202204,4.8
+Maranhão,4103,202301,4.6
+Maranhão,4103,202302,4.7
+Maranhão,4103,202303,5.3
+Maranhão,4103,202304,5.0
+Maranhão,4103,202401,4.6
+Maranhão,4103,202402,4.7
+Maranhão,4103,202403,5.3
+Maranhão,4103,202404,4.3
+Maranhão,4103,202501,4.6
+Maranhão,4103,202502,5.1
+Maranhão,4103,202503,4.9
+Maranhão,4103,202504,5.4
+Piauí,4099,202101,15.2
+Piauí,4099,202102,15.4
+Piauí,4099,202103,12.0
+Piauí,4099,202104,11.9
+Piauí,4099,202201,12.4
+Piauí,4099,202202,9.4
+Piauí,4099,202203,9.3
+Piauí,4099,202204,9.5
+Piauí,4099,202301,11.1
+Piauí,4099,202302,9.7
+Piauí,4099,202303,9.9
+Piauí,4099,202304,10.6
+Piauí,4099,202401,10.0
+Piauí,4099,202402,7.6
+Piauí,4099,202403,8.0
+Piauí,4099,202404,7.5
+Piauí,4099,202501,10.2
+Piauí,4099,202502,8.5
+Piauí,4099,202503,7.5
+Piauí,4099,202504,8.0
+Piauí,4103,202101,7.0
+Piauí,4103,202102,5.3
+Piauí,4103,202103,6.1
+Piauí,4103,202104,5.6
+Piauí,4103,202201,7.4
+Piauí,4103,202202,5.8
+Piauí,4103,202203,6.4
+Piauí,4103,202204,7.1
+Piauí,4103,202301,6.1
+Piauí,4103,202302,7.2
+Piauí,4103,202303,6.2
+Piauí,4103,202304,5.4
+Piauí,4103,202401,6.4
+Piauí,4103,202402,6.6
+Piauí,4103,202403,6.0
+Piauí,4103,202404,7.4
+Piauí,4103,202501,6.9
+Piauí,4103,202502,6.1
+Piauí,4103,202503,7.6
+Piauí,4103,202504,6.3
+Ceará,4099,202101,15.1
+Ceará,4099,202102,15.1
+Ceará,4099,202103,12.5
+Ceará,4099,202104,11.1
+Ceará,4099,202201,11.1
+Ceará,4099,202202,10.4
+Ceará,4099,202203,8.6
+Ceará,4099,202204,7.8
+Ceará,4099,202301,9.6
+Ceará,4099,202302,8.6
+Ceará,4099,202303,9.2
+Ceará,4099,202304,8.8
+Ceará,4099,202401,8.7
+Ceará,4099,202402,7.5
+Ceará,4099,202403,6.7
+Ceará,4099,202404,6.5
+Ceará,4099,202501,8.0
+Ceará,4099,202502,6.6
+Ceará,4099,202503,6.4
+Ceará,4099,202504,5.0
+Ceará,4103,202101,6.4
+Ceará,4103,202102,5.3
+Ceará,4103,202103,4.7
+Ceará,4103,202104,3.8
+Ceará,4103,202201,4.8
+Ceará,4103,202202,3.8
+Ceará,4103,202203,4.6
+Ceará,4103,202204,4.7
+Ceará,4103,202301,4.4
+Ceará,4103,202302,5.0
+Ceará,4103,202303,4.8
+Ceará,4103,202304,4.5
+Ceará,4103,202401,5.3
+Ceará,4103,202402,5.8
+Ceará,4103,202403,5.4
+Ceará,4103,202404,5.6
+Ceará,4103,202501,4.1
+Ceará,4103,202502,4.9
+Ceará,4103,202503,5.7
+Ceará,4103,202504,6.6
+Rio Grande do Norte,4099,202101,15.4
+Rio Grande do Norte,4099,202102,16.3
+Rio Grande do Norte,4099,202103,14.9
+Rio Grande do Norte,4099,202104,12.8
+Rio Grande do Norte,4099,202201,14.2
+Rio Grande do Norte,4099,202202,12.0
+Rio Grande do Norte,4099,202203,10.5
+Rio Grande do Norte,4099,202204,10.0
+Rio Grande do Norte,4099,202301,12.3
+Rio Grande do Norte,4099,202302,10.3
+Rio Grande do Norte,4099,202303,10.1
+Rio Grande do Norte,4099,202304,8.5
+Rio Grande do Norte,4099,202401,9.8
+Rio Grande do Norte,4099,202402,9.2
+Rio Grande do Norte,4099,202403,8.9
+Rio Grande do Norte,4099,202404,8.7
+Rio Grande do Norte,4099,202501,9.9
+Rio Grande do Norte,4099,202502,7.5
+Rio Grande do Norte,4099,202503,7.5
+Rio Grande do Norte,4099,202504,6.7
+Rio Grande do Norte,4103,202101,7.1
+Rio Grande do Norte,4103,202102,6.1
+Rio Grande do Norte,4103,202103,5.0
+Rio Grande do Norte,4103,202104,5.7
+Rio Grande do Norte,4103,202201,5.9
+Rio Grande do Norte,4103,202202,6.9
+Rio Grande do Norte,4103,202203,6.1
+Rio Grande do Norte,4103,202204,6.7
+Rio Grande do Norte,4103,202301,6.0
+Rio Grande do Norte,4103,202302,6.1
+Rio Grande do Norte,4103,202303,6.3
+Rio Grande do Norte,4103,202304,7.8
+Rio Grande do Norte,4103,202401,6.4
+Rio Grande do Norte,4103,202402,7.2
+Rio Grande do Norte,4103,202403,7.7
+Rio Grande do Norte,4103,202404,6.3
+Rio Grande do Norte,4103,202501,6.3
+Rio Grande do Norte,4103,202502,8.2
+Rio Grande do Norte,4103,202503,7.2
+Rio Grande do Norte,4103,202504,9.0
+Paraíba,4099,202101,16.2
+Paraíba,4099,202102,15.5
+Paraíba,4099,202103,14.5
+Paraíba,4099,202104,13.0
+Paraíba,4099,202201,14.3
+Paraíba,4099,202202,12.3
+Paraíba,4099,202203,10.9
+Paraíba,4099,202204,10.3
+Paraíba,4099,202301,11.1
+Paraíba,4099,202302,10.4
+Paraíba,4099,202303,9.3
+Paraíba,4099,202304,9.6
+Paraíba,4099,202401,9.9
+Paraíba,4099,202402,8.7
+Paraíba,4099,202403,7.8
+Paraíba,4099,202404,8.5
+Paraíba,4099,202501,8.7
+Paraíba,4099,202502,7.0
+Paraíba,4099,202503,7.0
+Paraíba,4099,202504,5.7
+Paraíba,4103,202101,5.8
+Paraíba,4103,202102,6.3
+Paraíba,4103,202103,5.7
+Paraíba,4103,202104,4.4
+Paraíba,4103,202201,5.6
+Paraíba,4103,202202,5.5
+Paraíba,4103,202203,5.8
+Paraíba,4103,202204,5.3
+Paraíba,4103,202301,5.4
+Paraíba,4103,202302,6.0
+Paraíba,4103,202303,5.1
+Paraíba,4103,202304,5.1
+Paraíba,4103,202401,5.9
+Paraíba,4103,202402,6.5
+Paraíba,4103,202403,6.8
+Paraíba,4103,202404,7.0
+Paraíba,4103,202501,6.7
+Paraíba,4103,202502,7.4
+Paraíba,4103,202503,6.6
+Paraíba,4103,202504,6.7
+Pernambuco,4099,202101,21.4
+Pernambuco,4099,202102,21.8
+Pernambuco,4099,202103,19.3
+Pernambuco,4099,202104,17.2
+Pernambuco,4099,202201,17.1
+Pernambuco,4099,202202,13.6
+Pernambuco,4099,202203,14.0
+Pernambuco,4099,202204,12.3
+Pernambuco,4099,202301,14.1
+Pernambuco,4099,202302,14.2
+Pernambuco,4099,202303,13.3
+Pernambuco,4099,202304,12.0
+Pernambuco,4099,202401,12.4
+Pernambuco,4099,202402,11.6
+Pernambuco,4099,202403,10.6
+Pernambuco,4099,202404,10.3
+Pernambuco,4099,202501,11.6
+Pernambuco,4099,202502,10.4
+Pernambuco,4099,202503,10.0
+Pernambuco,4099,202504,8.8
+Pernambuco,4103,202101,4.3
+Pernambuco,4103,202102,4.2
+Pernambuco,4103,202103,3.6
+Pernambuco,4103,202104,3.7
+Pernambuco,4103,202201,3.3
+Pernambuco,4103,202202,3.9
+Pernambuco,4103,202203,4.0
+Pernambuco,4103,202204,4.7
+Pernambuco,4103,202301,4.0
+Pernambuco,4103,202302,4.5
+Pernambuco,4103,202303,4.8
+Pernambuco,4103,202304,4.6
+Pernambuco,4103,202401,4.3
+Pernambuco,4103,202402,4.0
+Pernambuco,4103,202403,4.3
+Pernambuco,4103,202404,4.7
+Pernambuco,4103,202501,4.4
+Pernambuco,4103,202502,5.0
+Pernambuco,4103,202503,4.8
+Pernambuco,4103,202504,5.5
+Alagoas,4099,202101,20.3
+Alagoas,4099,202102,19.2
+Alagoas,4099,202103,17.2
+Alagoas,4099,202104,14.6
+Alagoas,4099,202201,14.2
+Alagoas,4099,202202,11.2
+Alagoas,4099,202203,10.2
+Alagoas,4099,202204,9.4
+Alagoas,4099,202301,10.6
+Alagoas,4099,202302,9.7
+Alagoas,4099,202303,9.0
+Alagoas,4099,202304,8.9
+Alagoas,4099,202401,9.9
+Alagoas,4099,202402,8.2
+Alagoas,4099,202403,7.8
+Alagoas,4099,202404,8.1
+Alagoas,4099,202501,9.0
+Alagoas,4099,202502,7.5
+Alagoas,4099,202503,7.7
+Alagoas,4099,202504,8.0
+Alagoas,4103,202101,5.0
+Alagoas,4103,202102,4.5
+Alagoas,4103,202103,3.8
+Alagoas,4103,202104,3.6
+Alagoas,4103,202201,3.7
+Alagoas,4103,202202,4.7
+Alagoas,4103,202203,5.1
+Alagoas,4103,202204,4.4
+Alagoas,4103,202301,4.8
+Alagoas,4103,202302,5.5
+Alagoas,4103,202303,5.5
+Alagoas,4103,202304,5.5
+Alagoas,4103,202401,5.0
+Alagoas,4103,202402,5.3
+Alagoas,4103,202403,5.4
+Alagoas,4103,202404,5.0
+Alagoas,4103,202501,4.9
+Alagoas,4103,202502,5.1
+Alagoas,4103,202503,4.8
+Alagoas,4103,202504,4.7
+Sergipe,4099,202101,20.7
+Sergipe,4099,202102,19.5
+Sergipe,4099,202103,17.2
+Sergipe,4099,202104,14.7
+Sergipe,4099,202201,15.1
+Sergipe,4099,202202,12.9
+Sergipe,4099,202203,12.2
+Sergipe,4099,202204,12.0
+Sergipe,4099,202301,12.0
+Sergipe,4099,202302,10.3
+Sergipe,4099,202303,9.9
+Sergipe,4099,202304,11.3
+Sergipe,4099,202401,10.0
+Sergipe,4099,202402,9.2
+Sergipe,4099,202403,8.4
+Sergipe,4099,202404,8.4
+Sergipe,4099,202501,9.3
+Sergipe,4099,202502,8.1
+Sergipe,4099,202503,7.7
+Sergipe,4099,202504,7.5
+Sergipe,4103,202101,5.7
+Sergipe,4103,202102,6.3
+Sergipe,4103,202103,5.5
+Sergipe,4103,202104,5.4
+Sergipe,4103,202201,5.1
+Sergipe,4103,202202,5.3
+Sergipe,4103,202203,6.4
+Sergipe,4103,202204,7.0
+Sergipe,4103,202301,6.5
+Sergipe,4103,202302,6.8
+Sergipe,4103,202303,5.8
+Sergipe,4103,202304,6.8
+Sergipe,4103,202401,7.3
+Sergipe,4103,202402,6.9
+Sergipe,4103,202403,7.3
+Sergipe,4103,202404,8.2
+Sergipe,4103,202501,7.2
+Sergipe,4103,202502,7.2
+Sergipe,4103,202503,7.2
+Sergipe,4103,202504,7.6
+Bahia,4099,202101,21.7
+Bahia,4099,202102,20.2
+Bahia,4099,202103,18.8
+Bahia,4099,202104,17.3
+Bahia,4099,202201,17.5
+Bahia,4099,202202,15.4
+Bahia,4099,202203,15.0
+Bahia,4099,202204,13.5
+Bahia,4099,202301,14.4
+Bahia,4099,202302,13.3
+Bahia,4099,202303,13.3
+Bahia,4099,202304,12.7
+Bahia,4099,202401,14.0
+Bahia,4099,202402,11.0
+Bahia,4099,202403,9.7
+Bahia,4099,202404,10.0
+Bahia,4099,202501,11.1
+Bahia,4099,202502,9.1
+Bahia,4099,202503,8.5
+Bahia,4099,202504,8.0
+Bahia,4103,202101,4.3
+Bahia,4103,202102,4.0
+Bahia,4103,202103,3.9
+Bahia,4103,202104,3.7
+Bahia,4103,202201,3.7
+Bahia,4103,202202,4.1
+Bahia,4103,202203,4.3
+Bahia,4103,202204,4.5
+Bahia,4103,202301,3.8
+Bahia,4103,202302,4.2
+Bahia,4103,202303,3.8
+Bahia,4103,202304,3.8
+Bahia,4103,202401,4.0
+Bahia,4103,202402,4.1
+Bahia,4103,202403,5.3
+Bahia,4103,202404,4.6
+Bahia,4103,202501,4.4
+Bahia,4103,202502,4.1
+Bahia,4103,202503,4.5
+Bahia,4103,202504,5.7
+Minas Gerais,4099,202101,14.0
+Minas Gerais,4099,202102,12.7
+Minas Gerais,4099,202103,10.7
+Minas Gerais,4099,202104,9.5
+Minas Gerais,4099,202201,9.3
+Minas Gerais,4099,202202,7.3
+Minas Gerais,4099,202203,6.3
+Minas Gerais,4099,202204,5.8
+Minas Gerais,4099,202301,6.8
+Minas Gerais,4099,202302,5.8
+Minas Gerais,4099,202303,6.0
+Minas Gerais,4099,202304,5.7
+Minas Gerais,4099,202401,6.3
+Minas Gerais,4099,202402,5.3
+Minas Gerais,4099,202403,5.0
+Minas Gerais,4099,202404,4.3
+Minas Gerais,4099,202501,5.7
+Minas Gerais,4099,202502,4.0
+Minas Gerais,4099,202503,4.1
+Minas Gerais,4099,202504,3.8
+Minas Gerais,4103,202101,3.6
+Minas Gerais,4103,202102,3.3
+Minas Gerais,4103,202103,3.4
+Minas Gerais,4103,202104,3.8
+Minas Gerais,4103,202201,3.9
+Minas Gerais,4103,202202,4.5
+Minas Gerais,4103,202203,4.2
+Minas Gerais,4103,202204,4.4
+Minas Gerais,4103,202301,3.8
+Minas Gerais,4103,202302,4.8
+Minas Gerais,4103,202303,3.9
+Minas Gerais,4103,202304,4.2
+Minas Gerais,4103,202401,3.7
+Minas Gerais,4103,202402,4.3
+Minas Gerais,4103,202403,5.0
+Minas Gerais,4103,202404,4.9
+Minas Gerais,4103,202501,4.7
+Minas Gerais,4103,202502,4.7
+Minas Gerais,4103,202503,5.0
+Minas Gerais,4103,202504,4.6
+Espírito Santo,4099,202101,13.2
+Espírito Santo,4099,202102,11.6
+Espírito Santo,4099,202103,10.0
+Espírito Santo,4099,202104,9.9
+Espírito Santo,4099,202201,9.3
+Espírito Santo,4099,202202,8.0
+Espírito Santo,4099,202203,7.3
+Espírito Santo,4099,202204,7.3
+Espírito Santo,4099,202301,7.0
+Espírito Santo,4099,202302,6.4
+Espírito Santo,4099,202303,5.6
+Espírito Santo,4099,202304,5.3
+Espírito Santo,4099,202401,5.9
+Espírito Santo,4099,202402,4.5
+Espírito Santo,4099,202403,4.1
+Espírito Santo,4099,202404,4.0
+Espírito Santo,4099,202501,4.0
+Espírito Santo,4099,202502,3.1
+Espírito Santo,4099,202503,2.6
+Espírito Santo,4099,202504,2.4
+Espírito Santo,4103,202101,4.7
+Espírito Santo,4103,202102,5.1
+Espírito Santo,4103,202103,4.9
+Espírito Santo,4103,202104,4.6
+Espírito Santo,4103,202201,4.6
+Espírito Santo,4103,202202,5.1
+Espírito Santo,4103,202203,5.0
+Espírito Santo,4103,202204,6.5
+Espírito Santo,4103,202301,5.4
+Espírito Santo,4103,202302,6.5
+Espírito Santo,4103,202303,6.3
+Espírito Santo,4103,202304,6.7
+Espírito Santo,4103,202401,5.6
+Espírito Santo,4103,202402,6.3
+Espírito Santo,4103,202403,6.9
+Espírito Santo,4103,202404,7.3
+Espírito Santo,4103,202501,6.4
+Espírito Santo,4103,202502,7.5
+Espírito Santo,4103,202503,8.2
+Espírito Santo,4103,202504,8.5
+Rio de Janeiro,4099,202101,19.7
+Rio de Janeiro,4099,202102,17.9
+Rio de Janeiro,4099,202103,15.9
+Rio de Janeiro,4099,202104,14.2
+Rio de Janeiro,4099,202201,14.9
+Rio de Janeiro,4099,202202,12.6
+Rio de Janeiro,4099,202203,12.3
+Rio de Janeiro,4099,202204,11.4
+Rio de Janeiro,4099,202301,11.7
+Rio de Janeiro,4099,202302,11.3
+Rio de Janeiro,4099,202303,10.9
+Rio de Janeiro,4099,202304,10.1
+Rio de Janeiro,4099,202401,10.3
+Rio de Janeiro,4099,202402,9.7
+Rio de Janeiro,4099,202403,8.6
+Rio de Janeiro,4099,202404,8.2
+Rio de Janeiro,4099,202501,9.3
+Rio de Janeiro,4099,202502,8.1
+Rio de Janeiro,4099,202503,7.5
+Rio de Janeiro,4099,202504,6.9
+Rio de Janeiro,4103,202101,4.3
+Rio de Janeiro,4103,202102,3.6
+Rio de Janeiro,4103,202103,3.1
+Rio de Janeiro,4103,202104,2.8
+Rio de Janeiro,4103,202201,2.7
+Rio de Janeiro,4103,202202,2.9
+Rio de Janeiro,4103,202203,3.2
+Rio de Janeiro,4103,202204,3.0
+Rio de Janeiro,4103,202301,3.0
+Rio de Janeiro,4103,202302,3.1
+Rio de Janeiro,4103,202303,3.0
+Rio de Janeiro,4103,202304,3.4
+Rio de Janeiro,4103,202401,2.9
+Rio de Janeiro,4103,202402,3.0
+Rio de Janeiro,4103,202403,3.2
+Rio de Janeiro,4103,202404,3.5
+Rio de Janeiro,4103,202501,3.2
+Rio de Janeiro,4103,202502,4.5
+Rio de Janeiro,4103,202503,4.5
+Rio de Janeiro,4103,202504,4.8
+São Paulo,4099,202101,14.7
+São Paulo,4099,202102,14.6
+São Paulo,4099,202103,13.4
+São Paulo,4099,202104,11.2
+São Paulo,4099,202201,10.8
+São Paulo,4099,202202,9.2
+São Paulo,4099,202203,8.7
+São Paulo,4099,202204,7.7
+São Paulo,4099,202301,8.5
+São Paulo,4099,202302,7.8
+São Paulo,4099,202303,7.2
+São Paulo,4099,202304,6.9
+São Paulo,4099,202401,7.4
+São Paulo,4099,202402,6.4
+São Paulo,4099,202403,6.1
+São Paulo,4099,202404,5.9
+São Paulo,4099,202501,6.3
+São Paulo,4099,202502,5.1
+São Paulo,4099,202503,5.2
+São Paulo,4099,202504,4.7
+São Paulo,4103,202101,3.5
+São Paulo,4103,202102,3.6
+São Paulo,4103,202103,3.1
+São Paulo,4103,202104,3.1
+São Paulo,4103,202201,2.8
+São Paulo,4103,202202,2.8
+São Paulo,4103,202203,3.2
+São Paulo,4103,202204,3.4
+São Paulo,4103,202301,3.5
+São Paulo,4103,202302,4.0
+São Paulo,4103,202303,3.5
+São Paulo,4103,202304,3.2
+São Paulo,4103,202401,3.6
+São Paulo,4103,202402,4.0
+São Paulo,4103,202403,4.0
+São Paulo,4103,202404,4.2
+São Paulo,4103,202501,3.6
+São Paulo,4103,202502,4.3
+São Paulo,4103,202503,4.0
+São Paulo,4103,202504,4.3
+Paraná,4099,202101,9.4
+Paraná,4099,202102,9.1
+Paraná,4099,202103,8.0
+Paraná,4099,202104,7.0
+Paraná,4099,202201,6.8
+Paraná,4099,202202,6.1
+Paraná,4099,202203,5.3
+Paraná,4099,202204,5.2
+Paraná,4099,202301,5.4
+Paraná,4099,202302,4.9
+Paraná,4099,202303,4.6
+Paraná,4099,202304,4.7
+Paraná,4099,202401,4.8
+Paraná,4099,202402,4.4
+Paraná,4099,202403,4.0
+Paraná,4099,202404,3.2
+Paraná,4099,202501,4.0
+Paraná,4099,202502,3.8
+Paraná,4099,202503,3.5
+Paraná,4099,202504,3.2
+Paraná,4103,202101,6.8
+Paraná,4103,202102,4.7
+Paraná,4103,202103,4.3
+Paraná,4103,202104,4.4
+Paraná,4103,202201,4.1
+Paraná,4103,202202,4.7
+Paraná,4103,202203,4.8
+Paraná,4103,202204,5.4
+Paraná,4103,202301,5.2
+Paraná,4103,202302,5.6
+Paraná,4103,202303,4.8
+Paraná,4103,202304,5.3
+Paraná,4103,202401,5.8
+Paraná,4103,202402,5.8
+Paraná,4103,202403,5.9
+Paraná,4103,202404,7.0
+Paraná,4103,202501,6.3
+Paraná,4103,202502,5.5
+Paraná,4103,202503,5.6
+Paraná,4103,202504,6.3
+Santa Catarina,4099,202101,6.4
+Santa Catarina,4099,202102,5.9
+Santa Catarina,4099,202103,5.3
+Santa Catarina,4099,202104,4.4
+Santa Catarina,4099,202201,4.6
+Santa Catarina,4099,202202,4.0
+Santa Catarina,4099,202203,3.8
+Santa Catarina,4099,202204,3.3
+Santa Catarina,4099,202301,3.9
+Santa Catarina,4099,202302,3.5
+Santa Catarina,4099,202303,3.6
+Santa Catarina,4099,202304,3.2
+Santa Catarina,4099,202401,3.9
+Santa Catarina,4099,202402,3.2
+Santa Catarina,4099,202403,2.8
+Santa Catarina,4099,202404,2.7
+Santa Catarina,4099,202501,3.0
+Santa Catarina,4099,202502,2.2
+Santa Catarina,4099,202503,2.3
+Santa Catarina,4099,202504,2.2
+Santa Catarina,4103,202101,6.9
+Santa Catarina,4103,202102,6.1
+Santa Catarina,4103,202103,5.5
+Santa Catarina,4103,202104,5.4
+Santa Catarina,4103,202201,5.5
+Santa Catarina,4103,202202,5.2
+Santa Catarina,4103,202203,5.3
+Santa Catarina,4103,202204,5.6
+Santa Catarina,4103,202301,4.6
+Santa Catarina,4103,202302,5.6
+Santa Catarina,4103,202303,5.7
+Santa Catarina,4103,202304,5.2
+Santa Catarina,4103,202401,4.7
+Santa Catarina,4103,202402,5.5
+Santa Catarina,4103,202403,5.8
+Santa Catarina,4103,202404,6.9
+Santa Catarina,4103,202501,5.6
+Santa Catarina,4103,202502,6.6
+Santa Catarina,4103,202503,6.5
+Santa Catarina,4103,202504,6.2
+Rio Grande do Sul,4099,202101,9.5
+Rio Grande do Sul,4099,202102,8.8
+Rio Grande do Sul,4099,202103,8.4
+Rio Grande do Sul,4099,202104,8.1
+Rio Grande do Sul,4099,202201,7.4
+Rio Grande do Sul,4099,202202,6.3
+Rio Grande do Sul,4099,202203,6.0
+Rio Grande do Sul,4099,202204,4.6
+Rio Grande do Sul,4099,202301,5.4
+Rio Grande do Sul,4099,202302,5.3
+Rio Grande do Sul,4099,202303,5.4
+Rio Grande do Sul,4099,202304,5.2
+Rio Grande do Sul,4099,202401,5.8
+Rio Grande do Sul,4099,202402,5.9
+Rio Grande do Sul,4099,202403,5.1
+Rio Grande do Sul,4099,202404,4.5
+Rio Grande do Sul,4099,202501,5.3
+Rio Grande do Sul,4099,202502,4.3
+Rio Grande do Sul,4099,202503,4.1
+Rio Grande do Sul,4099,202504,3.7
+Rio Grande do Sul,4103,202101,6.1
+Rio Grande do Sul,4103,202102,4.6
+Rio Grande do Sul,4103,202103,4.5
+Rio Grande do Sul,4103,202104,5.4
+Rio Grande do Sul,4103,202201,4.1
+Rio Grande do Sul,4103,202202,4.4
+Rio Grande do Sul,4103,202203,4.7
+Rio Grande do Sul,4103,202204,5.4
+Rio Grande do Sul,4103,202301,5.0
+Rio Grande do Sul,4103,202302,4.5
+Rio Grande do Sul,4103,202303,5.0
+Rio Grande do Sul,4103,202304,4.8
+Rio Grande do Sul,4103,202401,4.1
+Rio Grande do Sul,4103,202402,5.2
+Rio Grande do Sul,4103,202403,4.6
+Rio Grande do Sul,4103,202404,5.6
+Rio Grande do Sul,4103,202501,4.9
+Rio Grande do Sul,4103,202502,5.2
+Rio Grande do Sul,4103,202503,5.2
+Rio Grande do Sul,4103,202504,5.8
+Mato Grosso do Sul,4099,202101,10.6
+Mato Grosso do Sul,4099,202102,9.9
+Mato Grosso do Sul,4099,202103,7.7
+Mato Grosso do Sul,4099,202104,6.5
+Mato Grosso do Sul,4099,202201,6.5
+Mato Grosso do Sul,4099,202202,5.2
+Mato Grosso do Sul,4099,202203,5.1
+Mato Grosso do Sul,4099,202204,3.3
+Mato Grosso do Sul,4099,202301,4.8
+Mato Grosso do Sul,4099,202302,4.1
+Mato Grosso do Sul,4099,202303,4.0
+Mato Grosso do Sul,4099,202304,4.1
+Mato Grosso do Sul,4099,202401,5.0
+Mato Grosso do Sul,4099,202402,3.8
+Mato Grosso do Sul,4099,202403,3.4
+Mato Grosso do Sul,4099,202404,3.7
+Mato Grosso do Sul,4099,202501,4.0
+Mato Grosso do Sul,4099,202502,2.9
+Mato Grosso do Sul,4099,202503,2.9
+Mato Grosso do Sul,4099,202504,2.4
+Mato Grosso do Sul,4103,202101,7.3
+Mato Grosso do Sul,4103,202102,8.5
+Mato Grosso do Sul,4103,202103,6.1
+Mato Grosso do Sul,4103,202104,6.6
+Mato Grosso do Sul,4103,202201,6.5
+Mato Grosso do Sul,4103,202202,7.2
+Mato Grosso do Sul,4103,202203,7.4
+Mato Grosso do Sul,4103,202204,8.7
+Mato Grosso do Sul,4103,202301,7.5
+Mato Grosso do Sul,4103,202302,8.7
+Mato Grosso do Sul,4103,202303,9.9
+Mato Grosso do Sul,4103,202304,9.0
+Mato Grosso do Sul,4103,202401,10.1
+Mato Grosso do Sul,4103,202402,10.6
+Mato Grosso do Sul,4103,202403,9.5
+Mato Grosso do Sul,4103,202404,8.8
+Mato Grosso do Sul,4103,202501,9.5
+Mato Grosso do Sul,4103,202502,11.6
+Mato Grosso do Sul,4103,202503,9.9
+Mato Grosso do Sul,4103,202504,10.3
+Mato Grosso,4099,202101,10.2
+Mato Grosso,4099,202102,9.1
+Mato Grosso,4099,202103,6.7
+Mato Grosso,4099,202104,5.9
+Mato Grosso,4099,202201,5.3
+Mato Grosso,4099,202202,4.4
+Mato Grosso,4099,202203,3.9
+Mato Grosso,4099,202204,3.6
+Mato Grosso,4099,202301,4.5
+Mato Grosso,4099,202302,3.0
+Mato Grosso,4099,202303,2.5
+Mato Grosso,4099,202304,3.9
+Mato Grosso,4099,202401,3.8
+Mato Grosso,4099,202402,3.3
+Mato Grosso,4099,202403,2.3
+Mato Grosso,4099,202404,2.5
+Mato Grosso,4099,202501,3.5
+Mato Grosso,4099,202502,2.8
+Mato Grosso,4099,202503,2.3
+Mato Grosso,4099,202504,2.4
+Mato Grosso,4103,202101,7.9
+Mato Grosso,4103,202102,7.7
+Mato Grosso,4103,202103,8.3
+Mato Grosso,4103,202104,7.0
+Mato Grosso,4103,202201,7.3
+Mato Grosso,4103,202202,8.8
+Mato Grosso,4103,202203,9.1
+Mato Grosso,4103,202204,9.7
+Mato Grosso,4103,202301,8.8
+Mato Grosso,4103,202302,9.7
+Mato Grosso,4103,202303,9.9
+Mato Grosso,4103,202304,9.7
+Mato Grosso,4103,202401,8.0
+Mato Grosso,4103,202402,9.5
+Mato Grosso,4103,202403,10.4
+Mato Grosso,4103,202404,10.3
+Mato Grosso,4103,202501,9.4
+Mato Grosso,4103,202502,10.4
+Mato Grosso,4103,202503,9.4
+Mato Grosso,4103,202504,10.9
+Goiás,4099,202101,14.0
+Goiás,4099,202102,12.5
+Goiás,4099,202103,10.1
+Goiás,4099,202104,8.8
+Goiás,4099,202201,9.0
+Goiás,4099,202202,6.9
+Goiás,4099,202203,6.2
+Goiás,4099,202204,6.7
+Goiás,4099,202301,6.8
+Goiás,4099,202302,6.2
+Goiás,4099,202303,6.0
+Goiás,4099,202304,5.6
+Goiás,4099,202401,6.1
+Goiás,4099,202402,5.2
+Goiás,4099,202403,5.2
+Goiás,4099,202404,4.9
+Goiás,4099,202501,5.3
+Goiás,4099,202502,4.4
+Goiás,4099,202503,4.5
+Goiás,4099,202504,3.9
+Goiás,4103,202101,5.0
+Goiás,4103,202102,4.7
+Goiás,4103,202103,4.8
+Goiás,4103,202104,5.6
+Goiás,4103,202201,5.0
+Goiás,4103,202202,4.8
+Goiás,4103,202203,6.1
+Goiás,4103,202204,6.0
+Goiás,4103,202301,6.2
+Goiás,4103,202302,6.0
+Goiás,4103,202303,6.0
+Goiás,4103,202304,5.7
+Goiás,4103,202401,5.7
+Goiás,4103,202402,6.4
+Goiás,4103,202403,7.6
+Goiás,4103,202404,6.6
+Goiás,4103,202501,7.2
+Goiás,4103,202502,6.9
+Goiás,4103,202503,7.3
+Goiás,4103,202504,7.1
+Distrito Federal,4099,202101,15.0
+Distrito Federal,4099,202102,14.4
+Distrito Federal,4099,202103,14.6
+Distrito Federal,4099,202104,12.1
+Distrito Federal,4099,202201,12.6
+Distrito Federal,4099,202202,11.6
+Distrito Federal,4099,202203,11.0
+Distrito Federal,4099,202204,10.3
+Distrito Federal,4099,202301,12.0
+Distrito Federal,4099,202302,8.8
+Distrito Federal,4099,202303,8.9
+Distrito Federal,4099,202304,9.7
+Distrito Federal,4099,202401,9.6
+Distrito Federal,4099,202402,9.7
+Distrito Federal,4099,202403,8.9
+Distrito Federal,4099,202404,9.1
+Distrito Federal,4099,202501,9.2
+Distrito Federal,4099,202502,8.7
+Distrito Federal,4099,202503,8.0
+Distrito Federal,4099,202504,6.8
+Distrito Federal,4103,202101,6.6
+Distrito Federal,4103,202102,5.5
+Distrito Federal,4103,202103,5.4
+Distrito Federal,4103,202104,5.6
+Distrito Federal,4103,202201,5.5
+Distrito Federal,4103,202202,5.5
+Distrito Federal,4103,202203,5.2
+Distrito Federal,4103,202204,5.5
+Distrito Federal,4103,202301,5.7
+Distrito Federal,4103,202302,6.1
+Distrito Federal,4103,202303,6.2
+Distrito Federal,4103,202304,5.7
+Distrito Federal,4103,202401,5.3
+Distrito Federal,4103,202402,7.3
+Distrito Federal,4103,202403,7.6
+Distrito Federal,4103,202404,7.2
+Distrito Federal,4103,202501,5.9
+Distrito Federal,4103,202502,5.8
+Distrito Federal,4103,202503,6.5
+Distrito Federal,4103,202504,6.7

@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.ticker import FuncFormatter, MultipleLocator
 
+from radar.explicacoes import Z_95, Estados, Inflacao
 from radar.series import FIGURAS
 from radar.tratamento import recorte
 
@@ -139,9 +140,96 @@ def grafico_desocupacao(trimestral: pd.DataFrame) -> None:
     _salvar(fig, "desocupacao.png", "Fonte: IBGE, PNAD Contínua (SIDRA 6468).")
 
 
-def gerar_graficos(mensal: pd.DataFrame, trimestral: pd.DataFrame) -> None:
+def _quadro(titulo: str, subtitulo: str, altura: float):
+    """Figura para barras horizontais ou pontos, sem eixo de datas."""
+    fig, ax = plt.subplots(figsize=(9, altura), dpi=160)
+    topo = 1 - 0.95 / altura
+    fig.subplots_adjust(left=0.22, right=0.93, top=topo, bottom=0.62 / altura)
+    fig.text(0.07, 1 - 0.34 / altura, titulo, fontsize=14, fontweight="bold", color=TINTA)
+    fig.text(0.07, 1 - 0.62 / altura, subtitulo, fontsize=10, color=TINTA_2)
+    ax.spines[["top", "right", "left", "bottom"]].set_visible(False)
+    ax.tick_params(colors=TINTA_2, length=0, labelsize=9.5)
+    return fig, ax
+
+
+def grafico_itens(inflacao: Inflacao) -> None:
+    p = inflacao.parcela_itens * 100
+    fig, ax = _quadro(
+        "Três preços explicam a inflação diferente de Goiânia",
+        "Parcela de cada item na variância da diferença mensal entre Goiânia e Brasil, 2021 a 2025",
+        3.4,
+    )
+    cores = [GOIAS if nome != "Demais itens" else "#c9ced4" for nome in p.index]
+    ax.barh(p.index[::-1], p.iloc[::-1], color=cores[::-1], height=0.62)
+    for y, valor in enumerate(p.iloc[::-1]):
+        ax.text(valor + 0.8, y, numero(valor, 0) + "%", va="center", fontsize=10, color=TINTA)
+    ax.set_xticks([])
+    _salvar(fig, "itens_inflacao.png", "Fonte: IBGE (SIDRA 7060). Cálculo: variação × peso.")
+
+
+def grafico_estados(estados: Estados) -> None:
+    ini, fim = estados.desocupacao.iloc[0], estados.desocupacao.iloc[-1]
+    ordem = fim.sort_values(ascending=False).index
+    fig, ax = _quadro(
+        "O desemprego caiu em todo o país, e Goiás manteve o 9º lugar",
+        "Taxa de desocupação, 1º trimestre de 2021 (claro) e 4º trimestre de 2025 (cheio)",
+        7.6,
+    )
+    for y, local in enumerate(ordem):
+        cor = {"Goiás": GOIAS, "Brasil": BRASIL}.get(local, "#8a949e")
+        ax.plot([fim[local], ini[local]], [y, y], color=cor, linewidth=1.4, alpha=0.45)
+        ax.plot(ini[local], y, "o", color="white", markeredgecolor=cor, markersize=6)
+        ax.plot(fim[local], y, "o", color=cor, markersize=7)
+    ax.set_yticks(range(len(ordem)), ordem)
+    for rotulo in ax.get_yticklabels():
+        if rotulo.get_text() in ("Goiás", "Brasil"):
+            rotulo.set_fontweight("bold")
+            rotulo.set_color(TINTA)
+    ax.grid(axis="x", color=GRADE, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: numero(v, 0) + "%"))
+    ax.set_xlim(0, None)
+    _salvar(fig, "estados.png", "Fonte: IBGE, PNAD Contínua (SIDRA 6468).")
+
+
+def grafico_renda(estados: Estados) -> None:
+    x = estados.renda.index.to_timestamp()
+    fig, ax = _eixos(
+        "A renda do trabalho em Goiás alcançou a nacional",
+        "Rendimento médio real habitual, R$ por mês; faixas: intervalo de 95% da amostra",
+        passo=200,
+        sufixo="",
+    )
+    for local, cor, dy in (("Brasil", BRASIL, -12), ("Goiás", GOIAS, 12)):
+        serie = pd.Series(estados.renda[local].to_numpy(), index=x)
+        margem = Z_95 * estados.erro_renda[local].to_numpy()
+        ax.fill_between(x, serie - margem, serie + margem, color=cor, alpha=0.13, linewidth=0)
+        ax.plot(x, serie, color=cor, linewidth=2)
+        ax.plot([x[-1]], [serie.iloc[-1]], "o", color=cor, markersize=6, clip_on=False)
+        ax.annotate(
+            f"{local}\nR$ {numero(serie.iloc[-1], 0)}",
+            (x[-1], serie.iloc[-1]),
+            xytext=(9, dy),
+            textcoords="offset points",
+            va="center",
+            fontsize=9,
+            color=TINTA,
+            annotation_clip=False,
+        )
+    ax.set_xlim(x[0], x[-1])
+    _salvar(
+        fig, "renda.png", "Fonte: IBGE, PNAD Contínua (SIDRA 6472), a preços da última divulgação."
+    )
+
+
+def gerar_graficos(
+    mensal: pd.DataFrame, trimestral: pd.DataFrame, inflacao: Inflacao, estados: Estados
+) -> None:
     plt.rcParams["font.family"] = "DejaVu Sans"
     grafico_inflacao(mensal)
     grafico_juros(mensal)
     grafico_atividade(mensal)
     grafico_desocupacao(trimestral)
+    grafico_itens(inflacao)
+    grafico_estados(estados)
+    grafico_renda(estados)

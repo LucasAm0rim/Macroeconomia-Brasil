@@ -11,5 +11,14 @@
     "sidra_7060_goiania.csv": "https://apisidra.ibge.gov.br/values/t/7060/n6/5208707/v/63,2265/p/202001-202512/c315/7169?formato=json",
     "sidra_6468_desocupacao.csv": "https://apisidra.ibge.gov.br/values/t/6468/n1/all/n3/52/v/4099/p/202001-202504?formato=json",
     "focus_ipca_12m.csv": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoInflacao12Meses?$filter=Indicador%20eq%20'IPCA'%20and%20Suavizada%20eq%20'S'%20and%20baseCalculo%20eq%200%20and%20Data%20ge%20'2021-01-01'%20and%20Data%20le%20'2025-12-31'&$select=Data,Mediana&$orderby=Data&$format=json"
+  },
+  "explicacoes": {
+    "coletado_em": "2026-12-22T14:45:10+00:00",
+    "urls": {
+      "sidra_7060_itens_brasil.csv": "https://apisidra.ibge.gov.br/values/t/7060/n1/all/v/63,66/p/202101-202512/c315/7169,7170,7445,7486,7558,7625,7660,7712,7766,7786,7171,7485,7657,7658?formato=json",
+      "sidra_7060_itens_goiania.csv": "https://apisidra.ibge.gov.br/values/t/7060/n6/5208707/v/63,66/p/202101-202512/c315/7169,7170,7445,7486,7558,7625,7660,7712,7766,7786,7171,7485,7657,7658?formato=json",
+      "sidra_6468_estados.csv": "https://apisidra.ibge.gov.br/values/t/6468/n1/all/n3/all/v/4099,4103/p/202101-202504?formato=json",
+      "sidra_6472_renda_estados.csv": "https://apisidra.ibge.gov.br/values/t/6472/n1/all/n3/all/v/5933,5941/p/202101-202504?formato=json"
+    }
   }
 }

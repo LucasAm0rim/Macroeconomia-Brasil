@@ -22,7 +22,9 @@ from radar.series import (
     INICIO_COLETA,
     SGS,
     SIDRA_DESOCUPACAO,
+    SIDRA_ESTADOS,
     SIDRA_IPCA_GOIANIA,
+    SIDRA_ITENS,
 )
 
 URL_SGS = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados"
@@ -73,6 +75,21 @@ def ler_sidra(registros: list[dict]) -> pd.DataFrame:
     )
 
 
+def coletar_explicacoes() -> dict[str, str]:
+    """Baixa os itens do IPCA e os dados por estado. Devolve arquivo -> endereço."""
+    registro = {}
+    for nome, consulta in {**SIDRA_ITENS, **SIDRA_ESTADOS}.items():
+        url = URL_SIDRA.format(consulta=consulta)
+        registros = baixar_json(url)
+        df = ler_sidra(registros)
+        if nome in SIDRA_ITENS:
+            df["item"] = [int(r["D4C"]) for r in registros[1:]]
+        df.to_csv(BRUTOS / nome, index=False)
+        registro[nome] = url
+        print(f"SIDRA: {nome}")
+    return registro
+
+
 def coletar() -> None:
     """Baixa todas as séries e registra quando e de onde vieram."""
     BRUTOS.mkdir(parents=True, exist_ok=True)
@@ -118,6 +135,7 @@ def coletar() -> None:
     registro["focus_ipca_12m.csv"] = url
     print("Focus: mediana do IPCA 12 meses à frente")
 
+    registro |= coletar_explicacoes()
     metadados = {"coletado_em": datetime.now(UTC).isoformat(timespec="seconds"), "urls": registro}
     (BRUTOS / "coleta.json").write_text(
         json.dumps(metadados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

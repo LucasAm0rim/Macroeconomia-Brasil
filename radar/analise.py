@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
+from radar.explicacoes import Estados, Inflacao
 from radar.graficos import numero as n
 from radar.series import RELATORIOS
 from radar.tratamento import compor, recorte
@@ -49,7 +50,13 @@ def _mes(data: pd.Timestamp) -> str:
     return f"{nomes[data.month - 1]}/{data.year}"
 
 
-def gerar_relatorio(mensal: pd.DataFrame, trimestral: pd.DataFrame, coletado_em: str) -> None:
+def gerar_relatorio(
+    mensal: pd.DataFrame,
+    trimestral: pd.DataFrame,
+    inflacao: Inflacao,
+    estados: Estados,
+    coletado_em: str,
+) -> None:
     m, t = recorte(mensal), recorte(trimestral)
     ipca, atividade = ipca_anual(mensal), crescimento_anual(mensal)
     teste = testar_diferenca(m["ipca_gyn"], m["ipca_br"])
@@ -63,6 +70,17 @@ def gerar_relatorio(mensal: pd.DataFrame, trimestral: pd.DataFrame, coletado_em:
     real = m["juro_real_ex_ante"]
     ini, fim = t.iloc[0], t.iloc[-1]
     pico_br, pico_gyn = m["ipca_br_12m"].idxmax(), m["ipca_gyn_12m"].idxmax()
+
+    itens, volateis = inflacao.parcela_itens * 100, list(inflacao.peso_medio.index)
+    tres = itens[volateis].sum()
+    tabela_itens = "\n".join(
+        f"| {item} | {n(inflacao.peso_medio.br[item])}% | {n(inflacao.peso_medio.gyn[item])}% "
+        f"| {n(inflacao.desvio_item.br[item])} | {n(inflacao.desvio_item.gyn[item])} | {n(itens[item], 0)}% |"
+        for item in volateis
+    )
+    razao_sem = inflacao.desvio_sem_volateis["gyn"] / inflacao.desvio_sem_volateis["br"]
+    crescimento, relativa = estados.crescimento_renda, estados.renda_relativa
+    posicao_renda = int(crescimento.drop("Brasil").rank(ascending=False)["Goiás"])
 
     significativa = teste.p_valor < 0.05
     leitura_teste = (
@@ -84,10 +102,11 @@ Dados coletados em {pd.Timestamp(coletado_em):%d/%m/%Y}. Texto gerado por `pytho
 
 ## Em resumo
 
-- **Inflação:** Goiânia e Brasil acumularam quase o mesmo ({n(acumulado_gyn)}% e {n(acumulado_br)}%), mas a inflação mensal de Goiânia oscilou {n(razao_dp)} vez a do país.
+- **Inflação:** Goiânia e Brasil acumularam quase o mesmo ({n(acumulado_gyn)}% e {n(acumulado_br)}%), mas a inflação mensal de Goiânia oscilou {n(razao_dp)} vez a do país. Gasolina, energia elétrica e etanol explicam {n(tres, 0)}% da diferença entre as duas.
 - **Juros:** o juro real esperado saiu de {n(real.min())}% em {_mes(real.idxmin())} para {n(real.iloc[-1])}% no fim de 2025.
 - **Atividade:** o indicador de Goiás cresceu {n(total.ibcrgo)}% entre a média de 2020 e a de 2025, contra {n(total.ibcbr)}% do nacional.
-- **Trabalho:** a desocupação em Goiás ficou abaixo da brasileira nos {int((dif < 0).sum())} trimestres, em média {n(abs(dif.mean()))} p.p.
+- **Trabalho:** a desocupação em Goiás ficou abaixo da brasileira nos {int((dif < 0).sum())} trimestres, em média {n(abs(dif.mean()))} p.p. A diferença supera a margem de erro em {estados.trimestres_significativos} deles, mas a posição entre os estados não mudou: {estados.posicao.iloc[0]}ª menor taxa no início e no fim.
+- **Renda:** o rendimento real do trabalho em Goiás cresceu {n(crescimento["Goiás"])}% entre as médias de 2021 e 2025, contra {n(crescimento["Brasil"])}% no país, e alcançou o nacional.
 
 A análise é descritiva. Movimentos simultâneos entre as séries não provam relação de causa e efeito.
 
@@ -103,7 +122,21 @@ O IPCA nacional em 12 meses chegou a {n(m.ipca_br_12m.max(), 2)}% em {_mes(pico_
 
 **Goiânia tem inflação diferente da nacional?** Na média, não. A diferença mensal média é de {n(teste.media, 3)} p.p. (IC de 95%: {n(teste.ic[0], 3)} a {n(teste.ic[1], 3)}; p-valor de {n(teste.p_valor, 2)}, com erros-padrão de Newey-West). {leitura_teste}
 
-O que muda é a volatilidade: o desvio-padrão mensal é de {n(m.ipca_gyn.std(), 2)} p.p. em Goiânia e de {n(m.ipca_br.std(), 2)} p.p. no Brasil. Parte disso é esperada, porque o índice nacional é uma média de várias áreas e nela os choques locais se compensam.
+### O que faz Goiânia oscilar mais
+
+O que muda é a volatilidade: o desvio-padrão mensal é de {n(m.ipca_gyn.std(), 2)} p.p. em Goiânia e de {n(m.ipca_br.std(), 2)} p.p. no Brasil. Parte disso é esperada, porque o índice nacional é uma média de várias áreas e nela os choques locais se compensam. Mas dá para ir além e perguntar de quais preços ela vem.
+
+![Itens que explicam a diferença](../figuras/itens_inflacao.png)
+
+A contribuição de um item para o índice é a sua variação vezes o seu peso no orçamento. A diferença entre as duas inflações é a soma das diferenças de contribuição, e a variância dela pode ser repartida entre os itens. **Três preços respondem por {n(tres, 0)}% da variância.**
+
+| Item | Peso, Brasil | Peso, Goiânia | Desvio-padrão, Brasil (p.p.) | Desvio-padrão, Goiânia (p.p.) | Parcela da diferença |
+|---|---:|---:|---:|---:|---:|
+{tabela_itens}
+
+Dois mecanismos se somam. O goianiense gasta uma parte maior do orçamento com combustíveis, e os três preços oscilam mais em Goiânia. Sem eles, o desvio-padrão mensal seria de {n(inflacao.desvio_sem_volateis["gyn"], 2)} p.p. em Goiânia e de {n(inflacao.desvio_sem_volateis["br"], 2)} p.p. no Brasil, e a razão entre os dois cairia de {n(razao_dp)} para {n(razao_sem)}.
+
+**O que isso muda na leitura:** quando a inflação de Goiânia se descola da nacional num mês, o primeiro lugar a olhar é o posto de combustível e a conta de luz, e não uma pressão geral de preços.
 
 ## 2. Política monetária
 
@@ -134,13 +167,29 @@ A série goiana é bem mais instável: mesmo com ajuste sazonal, sua variação 
 
 Do 1º trimestre de 2021 ao 4º de 2025, a taxa caiu de {n(ini.desocupacao_br)}% para {n(fim.desocupacao_br)}% no Brasil e de {n(ini.desocupacao_go)}% para {n(fim.desocupacao_go)}% em Goiás. A distância entre as duas foi de {n(abs(dif.max()))} a {n(abs(dif.min()))} p.p. e terminou em {n(abs(dif.iloc[-1]))} p.p.
 
-A taxa tem padrão sazonal e costuma subir no 1º trimestre. Comparações devem ser feitas com o mesmo trimestre do ano anterior. As estimativas vêm de uma pesquisa por amostra, e a margem de erro é maior em Goiás que no país.
+**A vantagem de Goiás é real ou ruído da amostra?** É real. O IBGE publica a precisão da pesquisa em cada estado, e com ela se calcula a margem de erro. A taxa goiana é menor que a nacional com 95% de confiança em {estados.trimestres_significativos} dos {len(estados.z)} trimestres. A exceção é o 1º trimestre de 2021.
+
+**Goiás melhorou mais que os outros estados?** Não. Tinha a {estados.posicao.iloc[0]}ª menor taxa entre as 27 unidades da federação no início e terminou na {estados.posicao.iloc[-1]}ª. A queda acompanhou a do país. Mato Grosso ({n(estados.desocupacao["Mato Grosso"].iloc[-1])}%) e Mato Grosso do Sul ({n(estados.desocupacao["Mato Grosso do Sul"].iloc[-1])}%), vizinhos e também ligados ao agronegócio, terminaram com taxas menores.
+
+![Desocupação por estado](../figuras/estados.png)
+
+A taxa tem padrão sazonal e costuma subir no 1º trimestre. Comparações devem ser feitas com o mesmo trimestre do ano anterior. 
+
+## 5. Renda do trabalho
+
+![Rendimento médio real](../figuras/renda.png)
+
+Aqui Goiás se destaca. O rendimento médio real habitual, somados todos os trabalhos, equivalia a {n(relativa.loc[2021] * 100, 0)}% do nacional em 2021 e a {n(relativa.loc[2025] * 100, 0)}% em 2025. O crescimento de {n(crescimento["Goiás"])}% foi o {posicao_renda}º maior entre as 27 unidades da federação, contra {n(crescimento["Brasil"])}% no país.
+
+A aproximação ocorreu até 2023. Desde então, as duas rendas andam juntas, e a diferença entre elas é menor que a margem de erro. Por isso, o correto é dizer que Goiás alcançou a média nacional, e não que a ultrapassou.
 
 ## Limites
 
 - O IPCA de Goiânia cobre a área de coleta do município, não o estado.
 - IBC-Br e IBCR-GO são indicadores do Banco Central e não substituem o PIB do IBGE.
 - As séries de atividade são revisadas. Uma nova coleta pode mudar os números da seção 3.
+- As margens de erro tratam as amostras de Goiás e do Brasil como independentes, embora uma faça parte da outra. O efeito é pequeno.
+- A decomposição da seção 1 mostra de quais preços vem a diferença, e não por que eles subiram.
 - O teste da seção 1 usa 60 observações e fala da média do período, não de cada ano.
 """
     RELATORIOS.mkdir(parents=True, exist_ok=True)
